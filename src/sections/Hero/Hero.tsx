@@ -5,12 +5,15 @@ import { Button } from "@/components/ui/button";
 import { AnimatePresence } from "framer-motion";
 import { heroData, heroWords } from "@/data/hero";
 import { useRotatingText } from "@/hooks/useRotatingText";
+import { PixelPortrait } from "@/components/common/PixelPortrait";
 
 export function Hero() {
   const currentWord = useRotatingText(heroWords, 1800);
   return (
     <section className="flex min-h-screen items-center">
-      <Container>
+      <Container className="grid items-center gap-16 lg:grid-cols-2">
+        <PixelPortrait />
+
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
