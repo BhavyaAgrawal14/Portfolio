@@ -5,12 +5,16 @@ import { HeroPortrait } from "@/components/hero/HeroPortrait";
 import { useHeroAnimation } from "@/hooks/useHeroAnimation";
 
 function App() {
-  const { heroRef, scale, x } = useHeroAnimation();
+  const { heroRef, scale, x, pixelation } = useHeroAnimation();
   return (
     <>
       <Navbar />
       <>
-        <HeroPortrait scale={scale} x={x} />
+        <HeroPortrait
+  scale={scale}
+  x={x}
+  pixelation={pixelation}
+/>
         <Hero heroRef={heroRef} />
         <About />
       </>
