@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "./Container";
 
@@ -12,12 +12,27 @@ const links = [
 ];
 
 export function Navbar() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      setVisible(window.scrollY > window.innerHeight * 0.15);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   return (
     <motion.header
       initial={{ y: -60 }}
-      animate={{ y: 0 }}
+      animate={{
+        y: visible ? 0 : -80,
+        opacity: visible ? 1 : 0,
+      }}
       transition={{ duration: 0.5 }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-md transition-all duration-500"
     >
       <Container className="flex h-16 items-center justify-between">
         <a href="#" className="font-['Sora'] text-xl font-bold">

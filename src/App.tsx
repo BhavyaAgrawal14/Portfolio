@@ -1,11 +1,19 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/sections/Hero/Hero";
+import { About } from "@/sections/About/About";
+import { HeroPortrait } from "@/components/hero/HeroPortrait";
+import { useHeroAnimation } from "@/hooks/useHeroAnimation";
 
 function App() {
+  const { heroRef, scale, x } = useHeroAnimation();
   return (
     <>
       <Navbar />
-      <Hero />
+      <>
+        <HeroPortrait scale={scale} x={x} />
+        <Hero heroRef={heroRef} />
+        <About />
+      </>
     </>
   );
 }
