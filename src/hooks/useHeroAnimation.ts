@@ -9,23 +9,61 @@ export function useHeroAnimation() {
     offset: ["start start", "end start"],
   });
 
-  const pixelation = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  // Portrait
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.68]);
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-42%"]);
+  const y = useTransform(
+    scrollYProgress,
+    [0, 0.45, 1],
+    ["0%", "-4%", "18%"]
+  );
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, -3]);
 
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
+  // Hero Content
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.35], ["0%", "-18%"]);
 
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-32%"]);
+  // Background Typography
+  const backgroundOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.3],
+    [0.08, 0]
+  );
 
-  const opacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
+  // Navbar
+  const navbarOpacity = useTransform(
+    scrollYProgress,
+    [0.12, 0.24],
+    [0, 1]
+  );
+  const navbarY = useTransform(scrollYProgress, [0.12, 0.24], [-16, 0]);
 
-  const aboutOpacity = useTransform(scrollYProgress, [0.35, 0.7], [0, 1]);
+  // About Section
+  const aboutOpacity = useTransform(
+    scrollYProgress,
+    [0.45, 0.75],
+    [0, 1]
+  );
+  const aboutY = useTransform(scrollYProgress, [0.45, 0.75], [40, 0]);
 
   return {
     heroRef,
     scrollYProgress,
-    pixelation,
+
     scale,
     x,
-    opacity,
+    y,
+    rotate,
+
+    heroOpacity,
+    heroY,
+
+    backgroundOpacity,
+
+    navbarOpacity,
+    navbarY,
+
     aboutOpacity,
+    aboutY,
   };
 }
